@@ -5138,6 +5138,69 @@
         "title": "MsspFeedUpdate",
         "type": "object"
       },
+      "PromptIn": {
+        "properties": {
+          "prompt": {
+            "maxLength": 500,
+            "minLength": 8,
+            "title": "Prompt",
+            "type": "string"
+          },
+          "topic": {
+            "default": "general",
+            "maxLength": 30,
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "title": "PromptIn",
+        "type": "object"
+      },
+      "PromptPatch": {
+        "properties": {
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 8,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          }
+        },
+        "title": "PromptPatch",
+        "type": "object"
+      },
       "RansomwareGroupListItem": {
         "additionalProperties": true,
         "properties": {
@@ -5366,6 +5429,39 @@
           "entity_value"
         ],
         "title": "RelatedEntity",
+        "type": "object"
+      },
+      "RunIn": {
+        "properties": {
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Models",
+            "type": "array"
+          },
+          "topics": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topics"
+          }
+        },
+        "required": [
+          "models"
+        ],
+        "title": "RunIn",
         "type": "object"
       },
       "SearchArticleHit": {
