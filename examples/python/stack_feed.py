@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run your monitoring through the API: a feed built from your stack, a webhook,
 an alert rule on the vendors in it, a CVE rule on the products, then poll for
-what is new. Researcher plan or above (feeds:write, alerts:write).
+what is new. Starter plan or above (feeds:write, alerts:write).
 
     export TC_KEY=tc_live_…
     python3 stack_feed.py https://hooks.example.com/threatcluster

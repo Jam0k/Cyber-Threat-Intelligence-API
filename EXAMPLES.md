@@ -225,7 +225,7 @@ curl -s -H "X-API-Key: $TC_KEY" \
 
 *Trimmed for the page: 2 of 5 articles and 4 of 12 entity types shown.*
 
-**What a paid key adds to the same call.** On Researcher and above the response has no `tier`/`lookback_days` markers, the summary and timeline are complete, articles carry full metadata — and these fields appear:
+**What a paid key adds to the same call.** On Starter and above the response has no `tier`/`lookback_days` markers, the summary and timeline are complete, articles carry full metadata — and these fields appear:
 
 ```
 actionability_score  ai_prompts  coverage_score  credibility_score  enhanced_summary  entity_metadata  faq  geopolitical_score  insights  ranking_score  recency_score  sentiment_score  severity_indicators  severity_reason  severity_score  summary_generated_at
@@ -808,7 +808,7 @@ curl -s -H "X-API-Key: $TC_KEY" \
 
 ---
 
-# Feeds, alerts and webhooks (Researcher+, added 2026-09-06)
+# Feeds, alerts and webhooks (Starter+, added 2026-09-06)
 
 Every object below has list, get, update (`PATCH`), delete and test endpoints; only the create and read calls are shown. Ids are from a test account and were deleted afterwards.
 
@@ -1215,7 +1215,7 @@ GET /alerts?since=2026-09-06T00:04:14Z&limit=3
 
 ## A company's leak-site history
 
-Researcher+ keys get `victim_domain`, `description` and `screenshot_url` on each sighting; free keys get the 7-day window.
+Starter+ keys get `victim_domain`, `description` and `screenshot_url` on each sighting; free keys get the 7-day window.
 
 ```http
 GET /entities/company/Foxconn/darkweb-profile
@@ -1290,7 +1290,7 @@ GET /entities/company/Foxconn/darkweb-profile
 
 ## The attack flow behind an incident
 
-Researcher+, 3 credits. `404 not_generated` (credit refunded) until the cluster page has generated one.
+Starter+, 3 credits. `404 not_generated` (credit refunded) until the cluster page has generated one.
 
 ```http
 GET /threats/545ca28d/attack-flow

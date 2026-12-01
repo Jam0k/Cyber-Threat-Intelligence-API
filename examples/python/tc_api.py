@@ -79,7 +79,7 @@ class ThreatCluster:
     def delete(self, path: str, **params: Any) -> Any:
         return self.request("DELETE", path, **params)
 
-    # -- feeds, alerts, webhooks, monitoring (Researcher+) --------------------
+    # -- feeds, alerts, webhooks, monitoring (Starter+) --------------------
     def create_feed(self, name: str, entities: list[dict] | None = None, keywords: list[str] | None = None,
                     description: str | None = None) -> dict:
         """entities: [{"keyword": "FortiOS", "entity_type": "platform"}, ...]"""
@@ -115,7 +115,7 @@ class ThreatCluster:
 
     # -- convenience wrappers ------------------------------------------------
     def ask(self, ident: str, action: str = "custom", question: str | None = None) -> dict:
-        """Ask AI about one cluster (Researcher+, 25 credits). action is one of
+        """Ask AI about one cluster (Starter+, 25 credits). action is one of
         executive_summary, extract_iocs, threat_actor, related_campaigns,
         vulnerability, recommended_actions, or custom with a question."""
         body = {"action": action}
@@ -124,7 +124,7 @@ class ThreatCluster:
         return self.post(f"threats/{ident}/ask", body)
 
     def ask_corpus(self, query: str, history: list[dict] | None = None) -> dict:
-        """Ask AI across the whole corpus (Researcher+, 50 credits)."""
+        """Ask AI across the whole corpus (Starter+, 50 credits)."""
         body: dict = {"query": query}
         if history:
             body["history"] = history
