@@ -18,7 +18,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -30,7 +30,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/agent-tool.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/agent-tool.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -81,7 +81,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -93,7 +93,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/brand-domain-monitor.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/brand-domain-monitor.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -129,7 +129,7 @@
     "slug": "cve-triage",
     "title": "CVE triage: KEV and EPSS filter",
     "one_liner": "From a list of CVE ids, keep only the ones that matter right now.",
-    "what_you_get": "Reads CVE ids from a file (or stdin), looks each one up, and prints only those that are in CISA's Known Exploited Vulnerabilities catalog OR have an EPSS score at or above a cut-off, with CVSS severity, EPSS, a known-public-exploit flag and the ThreatCluster page. Ids the API does not know (404) are listed at the end so nothing silently disappears.",
+    "what_you_get": "Reads CVE ids from a file (or stdin), looks each one up, and prints only those that are in CISA's Known Exploited Vulnerabilities catalog OR have an EPSS score at or above a cut-off, with CVSS severity, EPSS, a known-public-exploit flag and the ThreatCluster page. Ids the API does not know (404) are listed at the end so nothing silently disappears. On a free key, records older than 7 days answer 403 lookback_exceeded; those ids are skipped and listed separately, so one old CVE does not stop the run.",
     "endpoints": [
       "/vulnerabilities/{cve_id}"
     ],
@@ -144,7 +144,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers CVEs published in the last 7 days. Older ids answer 403 lookback_exceeded; the script skips them and lists them at the end.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -156,7 +156,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file. The sample file is a list of ten CVE ids to try it with.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/cve-triage.py\ncurl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/cve-triage.sample.txt\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/cve-triage.py\ncurl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/cve-triage.sample.txt\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -207,7 +207,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -219,7 +219,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/exploited-this-week.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/exploited-this-week.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -270,7 +270,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -282,7 +282,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/ioc-blocklist-export.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/ioc-blocklist-export.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -334,7 +334,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -346,7 +346,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/sector-ransomware-watch.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/sector-ransomware-watch.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -399,7 +399,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -411,7 +411,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/siem-ioc-enrichment.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/siem-ioc-enrichment.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -462,7 +462,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -474,7 +474,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/trending-actors.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/trending-actors.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -525,7 +525,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -537,7 +537,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/vendor-in-the-news.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/vendor-in-the-news.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",
@@ -588,7 +588,7 @@
     "walkthrough": [
       {
         "title": "Get a key",
-        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this recipe.",
+        "text": "Sign in, open Settings, then API & Feeds, and select Generate API key. The key is shown once, so copy it. Every account has one and the free key covers this script.",
         "image": {
           "src": "/images/build/shared/get-key.webp",
           "w": 1280,
@@ -600,7 +600,7 @@
       {
         "title": "Download the script and set the key",
         "text": "The script is one file with one dependency. It reads the key from the environment, so the key never goes into the file.",
-        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/recipes/weekly-exec-brief.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
+        "commands": "curl -sO https://raw.githubusercontent.com/Jam0k/Cyber-Threat-Intelligence-API/main/examples/scripts/weekly-exec-brief.py\npip install requests\nexport THREATCLUSTER_API_KEY=tc_live_your_key_here"
       },
       {
         "title": "Run it",

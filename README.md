@@ -229,7 +229,7 @@ bash examples/bash/quickstart.sh
 - [Free threat intelligence feeds](https://threatcluster.io/free-threat-intelligence-feeds): the public IOC, MISP and RSS feeds, no key needed
 - [Open datasets](https://threatcluster.io/datasets): the same data on Hugging Face and Kaggle
 - [LLM recency benchmark](https://threatcluster.io/about/llm-recency-benchmark): why a model needs a live feed for anything after its cutoff
-- [Recipes](https://threatcluster.io/build): ten validated scripts on the free tier
+- [Scripts](https://threatcluster.io/build): ten validated scripts on the free tier
 - [Getting started](https://threatcluster.io/docs/getting-started) and the [glossary](https://threatcluster.io/glossary)
 
 ## OpenAPI snapshot

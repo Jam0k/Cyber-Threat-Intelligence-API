@@ -1,4 +1,4 @@
-# Recipes
+# Scripts
 
 Small, runnable examples for the ThreatCluster public API. Every script works on the free key,
 uses only `requests` and the standard library, and was executed against the live API before
@@ -6,10 +6,10 @@ being published; the captured output is shown on https://threatcluster.io/build/
 
 ```bash
 export THREATCLUSTER_API_KEY=tc_live_...   # free key: https://threatcluster.io/api
-python3 examples/recipes/<slug>.py
+python3 examples/scripts/<slug>.py
 ```
 
-| Recipe | What it does | Credits / run |
+| Script | What it does | Credits / run |
 |---|---|---|
 | [A lookup tool for LLM agents](agent-tool.py) | a tool-calling function `threatcluster_lookup(query)` for LLM agents. | 5 |
 | [Brand and domain dark-web monitor](brand-domain-monitor.py) | are my brands or domains showing up on the dark web?. | 3 |
@@ -24,5 +24,5 @@ python3 examples/recipes/<slug>.py
 
 Bearer tokens from `tc login` also work: if the key does not start with `tc_` the scripts send it as `Authorization: Bearer`.
 
-Every recipe here was run against the live API before publishing; the captured
+Every script here was run against the live API before publishing; the captured
 output for each is shown on its page at https://threatcluster.io/build.
