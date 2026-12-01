@@ -104,7 +104,7 @@ Entity type slugs: `cve` `apt-group` `ransomware-group` `malware` `tool` `campai
 | `GET /vulnerabilities/{cve_id}` | One CVE with related clusters and exploit links |
 | `GET /vulnerabilities/stats` | Counts + severity breakdown |
 
-### Ask AI — `ai:read` (Researcher+)
+### Ask AI — `ai:read` (Starter+)
 | Method + path | What you get |
 |---|---|
 | `POST /threats/{id}/ask` | A cited answer about one incident. `action` = `executive_summary` `extract_iocs` `threat_actor` `related_campaigns` `vulnerability` `recommended_actions`, or `custom` with a `question` (≤1,000 chars). Grounded in the cluster's own reporting; inline `[A1]` tags map to `sources`. **25 credits**; identical canned asks are cached for an hour |
@@ -112,7 +112,7 @@ Entity type slugs: `cve` `apt-group` `ransomware-group` `malware` `tool` `campai
 
 A model timeout or failure refunds the credits. Both are also in the client: `tc.ask(id, "recommended_actions")`, `tc.ask_corpus("…")`.
 
-### Your feeds, alerts, webhooks and monitoring — `feeds:*`, `alerts:*` (Researcher+)
+### Your feeds, alerts, webhooks and monitoring — `feeds:*`, `alerts:*` (Starter+)
 Build a feed from your stack and run your monitoring through the API. Every object has a full lifecycle
 (create, list, get, update, delete, test), so nothing needs the web UI.
 
@@ -126,11 +126,11 @@ Build a feed from your stack and run your monitoring through the API. Every obje
   `POST …/send-test` (fires the rule's webhooks)
 - **CVE alert rules** — `GET|POST /cve-alerts`, `GET|PATCH|DELETE /cve-alerts/{uuid}`, `POST …/test` (30-day preview)
 - **What fired** — `GET /alerts?since=…&state=open`
-- **Company / domain monitoring** (Analyst+) — `GET|PUT /monitoring/company`, `GET /monitoring/company/threats`
+- **Company / domain monitoring** (Growth+) — `GET|PUT /monitoring/company`, `GET /monitoring/company/threats`
 - **Incremental polling** — `since=<ISO-8601>` on `/threats` (applied in SQL), `/feed` and `/alerts`
 
 ### Enrichment — stored results, read-only
-`GET /threats/{id}/attack-flow`, `GET /vulnerabilities/{cve}/attack-flow` (Researcher+, 3 credits),
+`GET /threats/{id}/attack-flow`, `GET /vulnerabilities/{cve}/attack-flow` (Starter+, 3 credits),
 `GET /d3fend/{id}`, `GET /vulnerabilities/{cve}/exploits`, `GET /entities/{type}/{value}/summary`,
 `GET /entities/company/{name}/darkweb-profile` (3 credits). A `404 not_generated` means the page-side
 generator has not run for that record yet; it refunds the credit.
@@ -196,7 +196,7 @@ and `"lookback_days": 7`. Paid plans get full records: Starter with 90 days of h
 | [`examples/python/siem_lookup_table.py`](examples/python/siem_lookup_table.py) | Write a CSV lookup table of confirmed IOCs for Splunk / Sentinel / Elastic (7-day window on a free key) |
 | [`examples/python/kev_watch.py`](examples/python/kev_watch.py) | KEV-listed CVEs with public exploits against your vendor list |
 | [`examples/node/quickstart.mjs`](examples/node/quickstart.mjs) | Node 18+ `fetch`, no dependencies |
-| [`examples/python/stack_feed.py`](examples/python/stack_feed.py) | Run your monitoring through the API: typed feed from your stack → webhook → alert + CVE rules → dry run → poll `since` (Researcher+) |
+| [`examples/python/stack_feed.py`](examples/python/stack_feed.py) | Run your monitoring through the API: typed feed from your stack → webhook → alert + CVE rules → dry run → poll `since` (Starter+) |
 | [`examples/bash/stack_feed.sh`](examples/bash/stack_feed.sh) | The same loop in curl + jq |
 
 All examples read the key from `TC_KEY`.
