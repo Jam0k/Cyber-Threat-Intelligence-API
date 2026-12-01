@@ -157,9 +157,9 @@ Full parameter and response schemas: [`openapi/openapi.json`](openapi/openapi.js
 | Plan | Credits | Rate | Scopes on a new key |
 |---|---|---|---|
 | **Free** | **100 / day** | 30 / min | `threats:read` `iocs:read` `entities:read` `vulns:read` `darkweb:read` |
-| Researcher ($19.99) | 1,000 / day | 120 / min | + `feeds:read` `feeds:write` `alerts:read` `alerts:write` `ai:read` |
-| Analyst | 1,000 / day | 240 / min | same as Researcher |
-| Business (from $199, per seat) | no daily budget | 600 / min, per-key overrides | all scopes (+ `inventory:*`, `mssp:*`, `compliance:read`) |
+| Starter ($19 / month, $190 / year) | 1,000 / day, 90 days of history | 120 / min | + `feeds:read` `feeds:write` `alerts:read` `alerts:write` `ai:read` |
+| Growth ($59 / month, $590 / year) | 5,000 / day, full archive | 240 / min | same as Starter, plus company and domain leak-site monitoring |
+| Business (from $199 / month, + $59 per managed customer) | 10,000 / day, plus 10,000 per managed customer | 600 / min, per-key overrides | all scopes (+ `inventory:*`, `mssp:*`, `compliance:read`) |
 
 **What a request costs.** Most calls are 1 credit. `/search` is 5; STIX bundles, the IOC feed and
 export, dark-web keyword hits and trends are 3; a fully enriched leak-site victim record is 10;
@@ -177,7 +177,7 @@ returns `403 lookback_exceeded`. Rows are the headline, not the dossier — shor
 `threat_score` + `urgency_level`, keywords, source URLs, a 3-event timeline; no `enhanced_summary`,
 sub-scores, severity reasoning, article bodies or `recent_events`. Secondary lists (related entities,
 co-occurring CVEs, keyword hits, breaches) cap at 10. Every free response carries `"tier": "free"`
-and `"lookback_days": 7`. Researcher and above get full records and full history.
+and `"lookback_days": 7`. Paid plans get full records: Starter with 90 days of history, Growth and Business the full archive. Current prices: https://threatcluster.io/pricing.
 
 * Budgets are per key and reset at 00:00 UTC. Over budget → `429 daily_budget_exceeded` with a `Retry-After` header; per-minute bursts → `429` too. Back off and retry.
 * Scopes are fixed when a key is minted. Upgrade, then re-mint to widen.
