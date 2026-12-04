@@ -1359,6 +1359,47 @@
         "title": "CVEAlertRuleUpdate",
         "type": "object"
       },
+      "ClusterRelevance": {
+        "properties": {
+          "assets": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RelevanceName"
+            },
+            "title": "Assets",
+            "type": "array"
+          },
+          "cluster_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Id"
+          },
+          "rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RelevanceRule"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "watches": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RelevanceName"
+            },
+            "title": "Watches",
+            "type": "array"
+          }
+        },
+        "title": "ClusterRelevance",
+        "type": "object"
+      },
       "CompanyMonitoringUpdate": {
         "description": "Body for PUT /monitoring/company.",
         "example": {
@@ -2232,6 +2273,42 @@
         "title": "CveAlertRuleUpdate",
         "type": "object"
       },
+      "CveByProductResponse": {
+        "additionalProperties": true,
+        "properties": {
+          "days": {
+            "description": "Window applied, in days, after plan limits.",
+            "title": "Days",
+            "type": "integer"
+          },
+          "groups": {
+            "description": "One entry per product, most CVEs first, then highest CVSS.",
+            "items": {
+              "$ref": "#/components/schemas/CveProductGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "total_cves": {
+            "description": "Matching CVEs across every product.",
+            "title": "Total Cves",
+            "type": "integer"
+          },
+          "total_groups": {
+            "description": "Products with at least one matching CVE, before `limit`.",
+            "title": "Total Groups",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "groups",
+          "total_groups",
+          "total_cves",
+          "days"
+        ],
+        "title": "CveByProductResponse",
+        "type": "object"
+      },
       "CveDetail": {
         "additionalProperties": true,
         "properties": {
@@ -2535,6 +2612,105 @@
         "title": "CveDetail",
         "type": "object"
       },
+      "CveGroupItem": {
+        "additionalProperties": true,
+        "properties": {
+          "cve_id": {
+            "description": "CVE identifier",
+            "title": "Cve Id",
+            "type": "string"
+          },
+          "cvss_v3_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "CVSS v3 base score",
+            "title": "Cvss V3 Score"
+          },
+          "cvss_v3_severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "CRITICAL, HIGH, MEDIUM, LOW or NONE",
+            "title": "Cvss V3 Severity"
+          },
+          "epss_percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "EPSS percentile, 0 to 1",
+            "title": "Epss Percentile"
+          },
+          "has_exploit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A public exploit or exploitation report is known",
+            "title": "Has Exploit"
+          },
+          "in_kev": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On CISA's Known Exploited Vulnerabilities catalog",
+            "title": "In Kev"
+          },
+          "published_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "NVD publication time, ISO 8601",
+            "title": "Published Date"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The start of the CVE's description, up to 300 characters",
+            "title": "Title"
+          }
+        },
+        "required": [
+          "cve_id"
+        ],
+        "title": "CveGroupItem",
+        "type": "object"
+      },
       "CveListItem": {
         "additionalProperties": true,
         "properties": {
@@ -2792,6 +2968,96 @@
           "pages"
         ],
         "title": "CveListResponse",
+        "type": "object"
+      },
+      "CveProductGroup": {
+        "additionalProperties": true,
+        "properties": {
+          "cve_count": {
+            "description": "CVEs in the window for this product",
+            "title": "Cve Count",
+            "type": "integer"
+          },
+          "cves": {
+            "description": "The product's CVEs, newest first (up to cves_per_product)",
+            "items": {
+              "$ref": "#/components/schemas/CveGroupItem"
+            },
+            "title": "Cves",
+            "type": "array"
+          },
+          "exploit_count": {
+            "default": 0,
+            "description": "Of those, how many have a public exploit",
+            "title": "Exploit Count",
+            "type": "integer"
+          },
+          "kev_count": {
+            "default": 0,
+            "description": "Of those, how many are on CISA KEV",
+            "title": "Kev Count",
+            "type": "integer"
+          },
+          "max_cvss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Highest CVSS v3 score among them",
+            "title": "Max Cvss"
+          },
+          "newest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Publication time of the newest, ISO 8601",
+            "title": "Newest"
+          },
+          "product": {
+            "description": "The product as its CVEs write it, with the vendor, e.g. \"Fortinet FortiOS\"",
+            "title": "Product",
+            "type": "string"
+          },
+          "product_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Product as stored in affected_products (lower case)",
+            "title": "Product Key"
+          },
+          "vendor_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Vendor as stored in affected_vendors (lower case)",
+            "title": "Vendor Key"
+          }
+        },
+        "required": [
+          "product",
+          "cve_count",
+          "cves"
+        ],
+        "title": "CveProductGroup",
         "type": "object"
       },
       "CveSeverityBreakdown": {
@@ -4338,6 +4604,306 @@
         "title": "FeedsListResponse",
         "type": "object"
       },
+      "ForYou": {
+        "properties": {
+          "days": {
+            "default": [],
+            "description": "The 14 dates (YYYY-MM-DD) that each watch's `daily` counts cover",
+            "items": {
+              "type": "string"
+            },
+            "title": "Days",
+            "type": "array"
+          },
+          "quiet": {
+            "default": [],
+            "description": "Names with no stories in the last 14 days",
+            "items": {
+              "type": "string"
+            },
+            "title": "Quiet",
+            "type": "array"
+          },
+          "rules": {
+            "default": [],
+            "description": "Your active alert rules and their matches",
+            "items": {
+              "$ref": "#/components/schemas/ForYouRule"
+            },
+            "title": "Rules",
+            "type": "array"
+          },
+          "watch_count": {
+            "default": 0,
+            "description": "How many names you watch and have on your asset list",
+            "title": "Watch Count",
+            "type": "integer"
+          },
+          "watches": {
+            "default": [],
+            "description": "Names with stories in the last 14 days, busiest first, up to 40",
+            "items": {
+              "$ref": "#/components/schemas/ForYouWatch"
+            },
+            "title": "Watches",
+            "type": "array"
+          }
+        },
+        "title": "ForYou",
+        "type": "object"
+      },
+      "ForYouRule": {
+        "properties": {
+          "last_week": {
+            "description": "Matches in the 7 days before",
+            "title": "Last Week",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Rule name",
+            "title": "Name",
+            "type": "string"
+          },
+          "source": {
+            "description": "What it watches: stories, cves or darkweb",
+            "title": "Source",
+            "type": "string"
+          },
+          "this_week": {
+            "description": "Matches in the last 7 days",
+            "title": "This Week",
+            "type": "integer"
+          },
+          "uuid": {
+            "description": "Rule id",
+            "title": "Uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uuid",
+          "name",
+          "source",
+          "this_week",
+          "last_week"
+        ],
+        "title": "ForYouRule",
+        "type": "object"
+      },
+      "ForYouStory": {
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the story was first seen, ISO 8601",
+            "title": "At"
+          },
+          "id": {
+            "description": "Story (cluster) id",
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "URL slug: https://threatcluster.io/cluster/<slug>",
+            "title": "Slug"
+          },
+          "title": {
+            "description": "Story title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "ForYouStory",
+        "type": "object"
+      },
+      "ForYouStoryScored": {
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the story was first seen, ISO 8601",
+            "title": "At"
+          },
+          "id": {
+            "description": "Story (cluster) id",
+            "title": "Id",
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Threat score, 0 to 100",
+            "title": "Score"
+          },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "URL slug: https://threatcluster.io/cluster/<slug>",
+            "title": "Slug"
+          },
+          "title": {
+            "description": "Story title",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "ForYouStoryScored",
+        "type": "object"
+      },
+      "ForYouWatch": {
+        "properties": {
+          "daily": {
+            "default": [],
+            "description": "Stories per day for the 14 days in `days`, oldest first; the last is today so far",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Daily",
+            "type": "array"
+          },
+          "last_week": {
+            "description": "Stories naming it in the 7 days before",
+            "title": "Last Week",
+            "type": "integer"
+          },
+          "newest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ForYouStory"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The newest story naming it"
+          },
+          "seen_with": {
+            "default": [],
+            "description": "The entities it shared most stories with this week, up to 4",
+            "items": {
+              "$ref": "#/components/schemas/ForYouWith"
+            },
+            "title": "Seen With",
+            "type": "array"
+          },
+          "source": {
+            "description": "watch (My Feeds) or asset (your asset list)",
+            "title": "Source",
+            "type": "string"
+          },
+          "stories": {
+            "default": [],
+            "description": "This week's top stories naming it, highest score first, up to 5",
+            "items": {
+              "$ref": "#/components/schemas/ForYouStoryScored"
+            },
+            "title": "Stories",
+            "type": "array"
+          },
+          "this_week": {
+            "description": "Stories naming it in the last 7 days",
+            "title": "This Week",
+            "type": "integer"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its entity type, when known",
+            "title": "Type"
+          },
+          "value": {
+            "description": "The name you watch or have on your asset list",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "source",
+          "this_week",
+          "last_week"
+        ],
+        "title": "ForYouWatch",
+        "type": "object"
+      },
+      "ForYouWith": {
+        "properties": {
+          "stories": {
+            "description": "Stories this week naming both",
+            "title": "Stories",
+            "type": "integer"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Entity type, such as industry or ransomware_group",
+            "title": "Type"
+          },
+          "value": {
+            "description": "Entity name",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "stories"
+        ],
+        "title": "ForYouWith",
+        "type": "object"
+      },
       "FounderPostIn": {
         "properties": {
           "kind": {
@@ -5654,6 +6220,59 @@
         "title": "RelatedEntity",
         "type": "object"
       },
+      "RelevanceName": {
+        "properties": {
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "title": "RelevanceName",
+        "type": "object"
+      },
+      "RelevanceRule": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "triggered_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Triggered At"
+          },
+          "uuid": {
+            "title": "Uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uuid",
+          "name"
+        ],
+        "title": "RelevanceRule",
+        "type": "object"
+      },
       "RunIn": {
         "properties": {
           "models": {
@@ -6202,18 +6821,6 @@
             "description": "When the cluster was first formed.",
             "title": "Created At"
           },
-          "credibility_score": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "0 to 100. Average standing of the cluster's sources, weighted towards a list of trusted publishers.",
-            "title": "Credibility Score"
-          },
           "date_range_earliest": {
             "anyOf": [
               {
@@ -6313,18 +6920,6 @@
             ],
             "description": "Keywords extracted from the cluster's articles.",
             "title": "Keywords"
-          },
-          "ranking_score": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Feed ordering score: 40% of threat_score, plus up to 60 for urgency_level, plus up to 10 when the newest article is less than a day old.",
-            "title": "Ranking Score"
           },
           "recency_score": {
             "anyOf": [
@@ -6480,18 +7075,6 @@
             ],
             "description": "When the cluster last changed (new article, new summary or new score).",
             "title": "Updated At"
-          },
-          "urgency_level": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "critical, high, medium, low or info, from signals in the headline and keywords such as 'actively exploited' or 'zero-day'.",
-            "title": "Urgency Level"
           }
         },
         "required": [
@@ -6652,18 +7235,6 @@
             "description": "When the cluster was first formed.",
             "title": "Created At"
           },
-          "credibility_score": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "0 to 100. Average standing of the cluster's sources, weighted towards a list of trusted publishers.",
-            "title": "Credibility Score"
-          },
           "date_range_earliest": {
             "anyOf": [
               {
@@ -6763,18 +7334,6 @@
             ],
             "description": "Keywords extracted from the cluster's articles.",
             "title": "Keywords"
-          },
-          "ranking_score": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Feed ordering score: 40% of threat_score, plus up to 60 for urgency_level, plus up to 10 when the newest article is less than a day old.",
-            "title": "Ranking Score"
           },
           "recency_score": {
             "anyOf": [
@@ -6930,18 +7489,6 @@
             ],
             "description": "When the cluster last changed (new article, new summary or new score).",
             "title": "Updated At"
-          },
-          "urgency_level": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "critical, high, medium, low or info, from signals in the headline and keywords such as 'actively exploited' or 'zero-day'.",
-            "title": "Urgency Level"
           }
         },
         "required": [
@@ -8440,7 +8987,7 @@
     }
   },
   "info": {
-    "description": "\n## ThreatCluster Public API\n\nProgrammatic access to threat intelligence data.\n\n### Authentication\n\nAll endpoints require an API key passed via the `X-API-Key` header:\n\n```\nX-API-Key: tc_live_your_api_key_here\n```\n\nEvery account \u2014 including **Free** \u2014 can mint a key in [Settings \u2192 API](/settings#api).\nNo card needed. Overview, quickstart and examples: [threatcluster.io/api](/api).\nClient examples and an OpenAPI snapshot: [github.com/Jam0k/Cyber-Threat-Intelligence-API](https://github.com/Jam0k/Cyber-Threat-Intelligence-API).\n\n### Plans, scopes and rate limits\n\nKeys carry scopes; each endpoint declares the scope it needs (a `403 insufficient_scope`\ntells you which). Budgets are per key.\n\n| Plan | Requests | Scopes on a new key |\n|------|----------|---------------------|\n| Free | 30 / min, **100 credits / day** | `threats:read` `iocs:read` `entities:read` `vulns:read` `darkweb:read` |\n| Starter | 120 / min, 1,000 credits / day | + `feeds:read` `feeds:write` `alerts:read` `alerts:write` |\n| Growth | 240 / min, 5,000 credits / day | same as Starter |\n| Business / MSSP | 600 / min, 10,000 credits / day + 10,000 per managed customer | all scopes (+ `mssp:*`) |\n\n**Free keys see a 7-day window and spend a weighted daily budget.** Time filters are clamped to the\nwindow (`time_filter` \u2264 7d, `hours` \u2264 168, `days` \u2264 7, `weeks` \u2264 1), by-id lookups of older records return\n`403 lookback_exceeded`, list requests return at most 10 rows (`X-TC-Clamped` and a `notice` say when a request was cut), and rows are trimmed: the short summary (not\nthe enhanced one), threat score + urgency (not the sub-scores or severity reasoning), a 3-event timeline,\nsource links without article bodies, secondary lists capped at 10.\n\nThe daily allowance is **100 credits**, not 100 requests. Records and lists cost 1; bulk and fan-out\nrequests (IOC feed and export, STIX bundles, dark-web keyword hits and trends) cost 3; `/search` costs 5;\na dark-web victim enrichment record costs 10. Every budgeted response\ncarries `X-Request-Cost`; free keys also get `X-RateLimit-Limit`, `X-RateLimit-Remaining` and\n`X-RateLimit-Reset` (next 00:00 UTC) so a script or an agent can pace itself. A request that finds nothing costs nothing:\nan empty `/search`, an empty keyword sweep or a 404 lookup refunds its credits and returns\n`X-Request-Cost: 0`. Exhausting the budget returns\n`429 daily_budget_exceeded` with `Retry-After`. Responses carry `\"tier\": \"free\"` and `\"lookback_days\": 7`\nso you can tell. Starter gets the full record, 90 days of history and 1,000 credits a day; Growth\ngets full history and 5,000. Business is a pooled budget: 10,000 a day for your own org plus\n10,000 per managed customer. Credit packs cover the overage on any plan.\n\n**Start with `GET /search?q=<term>`** \u2014 one call across clusters, entities and the dark web; chain the\n`short_id` / `entity_type` + `entity_value` it returns into the detail endpoints.\n\nOver budget returns `429` with a `Retry-After` header. Per-key overrides above the plan\nceiling are available for platform integrations \u2014 contact hello@threatcluster.io.\n\n### Base URL\n\n```\nhttps://threatcluster.io/api/public/v1\n```\n        ",
+    "description": "\n## ThreatCluster Public API\n\nProgrammatic access to threat intelligence data.\n\n### Authentication\n\nAll endpoints require an API key passed via the `X-API-Key` header:\n\n```\nX-API-Key: tc_live_your_api_key_here\n```\n\nEvery account \u2014 including **Free** \u2014 can mint a key in [Settings \u2192 API](/settings#api).\nNo card needed. Overview, quickstart and examples: [threatcluster.io/api](/api).\nClient examples and an OpenAPI snapshot: [github.com/Jam0k/Cyber-Threat-Intelligence-API](https://github.com/Jam0k/Cyber-Threat-Intelligence-API).\n\n### Plans, scopes and rate limits\n\nKeys carry scopes; each endpoint declares the scope it needs (a `403 insufficient_scope`\ntells you which). Budgets are per key.\n\n| Plan | Requests | Scopes on a new key |\n|------|----------|---------------------|\n| Free | 30 / min, **100 credits / day** | `threats:read` `iocs:read` `entities:read` `vulns:read` `darkweb:read` |\n| Starter | 120 / min, 1,000 credits / day | + `feeds:read` `feeds:write` `alerts:read` `alerts:write` |\n| Growth | 240 / min, 5,000 credits / day | same as Starter |\n| Business / MSSP | 600 / min, 10,000 credits / day + 10,000 per managed customer | all scopes (+ `mssp:*`) |\n\n**Free keys see a 7-day window and spend a weighted daily budget.** Time filters are clamped to the\nwindow (`time_filter` \u2264 7d, `hours` \u2264 168, `days` \u2264 7, `weeks` \u2264 1), by-id lookups of older records return\n`403 lookback_exceeded`, list requests return at most 10 rows (`X-TC-Clamped` and a `notice` say when a request was cut), and rows are trimmed: the short summary (not\nthe enhanced one), threat score (not the sub-scores or severity reasoning), a 3-event timeline,\nsource links without article bodies, secondary lists capped at 10.\n\nThe daily allowance is **100 credits**, not 100 requests. Records and lists cost 1; bulk and fan-out\nrequests (IOC feed and export, STIX bundles, dark-web keyword hits and trends) cost 3; `/search` costs 5;\na dark-web victim enrichment record costs 10. Every budgeted response\ncarries `X-Request-Cost`; free keys also get `X-RateLimit-Limit`, `X-RateLimit-Remaining` and\n`X-RateLimit-Reset` (next 00:00 UTC) so a script or an agent can pace itself. A request that finds nothing costs nothing:\nan empty `/search`, an empty keyword sweep or a 404 lookup refunds its credits and returns\n`X-Request-Cost: 0`. Exhausting the budget returns\n`429 daily_budget_exceeded` with `Retry-After`. Responses carry `\"tier\": \"free\"` and `\"lookback_days\": 7`\nso you can tell. Starter gets the full record, 90 days of history and 1,000 credits a day; Growth\ngets full history and 5,000. Business is a pooled budget: 10,000 a day for your own org plus\n10,000 per managed customer. Credit packs cover the overage on any plan.\n\n**Start with `GET /search?q=<term>`** \u2014 one call across clusters, entities and the dark web; chain the\n`short_id` / `entity_type` + `entity_value` it returns into the detail endpoints.\n\nOver budget returns `429` with a `Retry-After` header. Per-key overrides above the plan\nceiling are available for platform integrations \u2014 contact hello@threatcluster.io.\n\n### Base URL\n\n```\nhttps://threatcluster.io/api/public/v1\n```\n        ",
     "title": "ThreatCluster Public API",
     "version": "1.0.0"
   },
@@ -10915,7 +11462,7 @@
     },
     "/api/public/v1/feed": {
       "get": {
-        "description": "Query the threat feed with full filtering.\n\nUse feed_type=my_feed to query your personal keyword feed.\nUse feed_type=custom with feed_id to query a specific custom feed.",
+        "description": "Query the threat feed with full filtering.\n\nUse feed_type=my_feed to query your personal keyword feed.\nUse feed_type=custom with feed_id to query a specific custom feed.\n\nSince 3 Dec 2026 \"hot\" means one thing everywhere: 2 or more articles added in the last 6 hours (the site search's Hot filter used to mean created in the last 24 hours with a score over 50).",
         "operationId": "public_get_feed_api_public_v1_feed_get",
         "parameters": [
           {
@@ -11013,12 +11560,12 @@
             }
           },
           {
-            "description": "hot for fast-moving items only.",
+            "description": "hot: only threats with 2 or more articles added in the last 6 hours, the rule behind the Hot badge on the site.",
             "in": "query",
             "name": "urgency",
             "required": false,
             "schema": {
-              "description": "hot for fast-moving items only.",
+              "description": "hot: only threats with 2 or more articles added in the last 6 hours, the rule behind the Hot badge on the site.",
               "title": "Urgency",
               "type": "string"
             }
@@ -11943,6 +12490,56 @@
           }
         },
         "summary": "Your plan, credits left and key",
+        "tags": [
+          "account"
+        ]
+      }
+    },
+    "/api/public/v1/me/for-you": {
+      "get": {
+        "description": "Each name you watch (My Feeds) or have on your asset list, with stories this week and\nthe week before, 14 daily counts, the week's top stories and what it most appears with;\nplus each alert rule's matches this week and last. Names with no stories in 14 days are\nlisted in `quiet`. A key bound to a managed customer answers for that customer; a\nBusiness key can pass `mssp_customer_id`. The same data as \"For you\" on /explore.",
+        "operationId": "public_me_for_you_api_public_v1_me_for_you_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "mssp_customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Mssp Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForYou"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "What you watch, as this week's numbers",
         "tags": [
           "account"
         ]
@@ -13226,8 +13823,7 @@
                         }
                       ],
                       "title": "Critical Security Vulnerability In React Server Components",
-                      "updated_at": "2026-12-01T10:20:20.425268+00:00",
-                      "urgency_level": "medium"
+                      "updated_at": "2026-12-01T10:20:20.425268+00:00"
                     }
                   ],
                   "tier": "free"
@@ -13717,6 +14313,154 @@
           }
         },
         "summary": "List CVEs",
+        "tags": [
+          "vulnerabilities"
+        ]
+      }
+    },
+    "/api/public/v1/vulnerabilities/by-product": {
+      "get": {
+        "description": "One entry per product, with every CVE published for it in the window: the CVEs for the same\nproduct consolidated instead of one row each (3 Dec 2026). Products are keyed on the first\nvendor and product each CVE names. Sorted by how many CVEs, then by highest CVSS.",
+        "operationId": "public_get_vulnerabilities_by_product_api_public_v1_vulnerabilities_by_product_get",
+        "parameters": [
+          {
+            "description": "CVEs published in the last N days, up to 365.",
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "description": "CVEs published in the last N days, up to 365.",
+              "title": "Days",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Comma-separated vendor names, however written (\"Palo Alto Networks\" = paloaltonetworks).",
+            "in": "query",
+            "name": "vendor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated vendor names, however written (\"Palo Alto Networks\" = paloaltonetworks).",
+              "title": "Vendor"
+            }
+          },
+          {
+            "description": "Comma-separated product names; a name also matches as whole words inside a longer one (\"FortiOS\" in fortios_7.2).",
+            "in": "query",
+            "name": "product",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated product names; a name also matches as whole words inside a longer one (\"FortiOS\" in fortios_7.2).",
+              "title": "Product"
+            }
+          },
+          {
+            "description": "Only CVEs on CISA KEV.",
+            "in": "query",
+            "name": "kev_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Only CVEs on CISA KEV.",
+              "title": "Kev Only",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Only CVEs with a known public exploit.",
+            "in": "query",
+            "name": "has_exploit",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Only CVEs with a known public exploit.",
+              "title": "Has Exploit",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Only CVEs with at least this CVSS v3 score.",
+            "in": "query",
+            "name": "min_cvss",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only CVEs with at least this CVSS v3 score.",
+              "title": "Min Cvss"
+            }
+          },
+          {
+            "description": "Products to return, up to 100.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "description": "Products to return, up to 100.",
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "CVEs listed per product, up to 50.",
+            "in": "query",
+            "name": "cves_per_product",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "description": "CVEs listed per product, up to 50.",
+              "title": "Cves Per Product",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CveByProductResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "CVEs grouped by product",
         "tags": [
           "vulnerabilities"
         ]
