@@ -8987,7 +8987,7 @@
     }
   },
   "info": {
-    "description": "\n## ThreatCluster Public API\n\nProgrammatic access to threat intelligence data.\n\n### Authentication\n\nAll endpoints require an API key passed via the `X-API-Key` header:\n\n```\nX-API-Key: tc_live_your_api_key_here\n```\n\nEvery account \u2014 including **Free** \u2014 can mint a key in [Settings \u2192 API](/settings#api).\nNo card needed. Overview, quickstart and examples: [threatcluster.io/api](/api).\nClient examples and an OpenAPI snapshot: [github.com/Jam0k/Cyber-Threat-Intelligence-API](https://github.com/Jam0k/Cyber-Threat-Intelligence-API).\n\n### Plans, scopes and rate limits\n\nKeys carry scopes; each endpoint declares the scope it needs (a `403 insufficient_scope`\ntells you which). Budgets are per key.\n\n| Plan | Requests | Scopes on a new key |\n|------|----------|---------------------|\n| Free | 30 / min, **100 credits / day** | `threats:read` `iocs:read` `entities:read` `vulns:read` `darkweb:read` |\n| Starter | 120 / min, 1,000 credits / day | + `feeds:read` `feeds:write` `alerts:read` `alerts:write` |\n| Growth | 240 / min, 5,000 credits / day | same as Starter |\n| Business / MSSP | 600 / min, 10,000 credits / day + 10,000 per managed customer | all scopes (+ `mssp:*`) |\n\n**Free keys see a 7-day window and spend a weighted daily budget.** Time filters are clamped to the\nwindow (`time_filter` \u2264 7d, `hours` \u2264 168, `days` \u2264 7, `weeks` \u2264 1), by-id lookups of older records return\n`403 lookback_exceeded`, list requests return at most 10 rows (`X-TC-Clamped` and a `notice` say when a request was cut), and rows are trimmed: the short summary (not\nthe enhanced one), threat score (not the sub-scores or severity reasoning), a 3-event timeline,\nsource links without article bodies, secondary lists capped at 10.\n\nThe daily allowance is **100 credits**, not 100 requests. Records and lists cost 1; bulk and fan-out\nrequests (IOC feed and export, STIX bundles, dark-web keyword hits and trends) cost 3; `/search` costs 5;\na dark-web victim enrichment record costs 10. Every budgeted response\ncarries `X-Request-Cost`; free keys also get `X-RateLimit-Limit`, `X-RateLimit-Remaining` and\n`X-RateLimit-Reset` (next 00:00 UTC) so a script or an agent can pace itself. A request that finds nothing costs nothing:\nan empty `/search`, an empty keyword sweep or a 404 lookup refunds its credits and returns\n`X-Request-Cost: 0`. Exhausting the budget returns\n`429 daily_budget_exceeded` with `Retry-After`. Responses carry `\"tier\": \"free\"` and `\"lookback_days\": 7`\nso you can tell. Starter gets the full record, 90 days of history and 1,000 credits a day; Growth\ngets full history and 5,000. Business is a pooled budget: 10,000 a day for your own org plus\n10,000 per managed customer. Credit packs cover the overage on any plan.\n\n**Start with `GET /search?q=<term>`** \u2014 one call across clusters, entities and the dark web; chain the\n`short_id` / `entity_type` + `entity_value` it returns into the detail endpoints.\n\nOver budget returns `429` with a `Retry-After` header. Per-key overrides above the plan\nceiling are available for platform integrations \u2014 contact hello@threatcluster.io.\n\n### Base URL\n\n```\nhttps://threatcluster.io/api/public/v1\n```\n        ",
+    "description": "\nThreat intelligence as JSON: incidents grouped from 30,000+ sources, with their IOCs, CVEs, threat actors,\nmalware and ransomware leak-site victims. One API key, REST or [MCP](/integrations/mcp).\n\n## Quickstart\n\n**1. Get a free key.** [Create an account](/auth/login?signup=1), then open [Settings, API](/settings#api).\nNo card. Keys look like `tc_live_...`.\n\n**2. Check it works.** This call is free and tells you your plan and credits left:\n\n```bash\nexport TC_KEY=tc_live_your_key_here\ncurl -s https://threatcluster.io/api/public/v1/me -H \"X-API-Key: $TC_KEY\"\n```\n\n**3. Make your first real calls.**\n\n| You want | Call | Cost |\n|---|---|---|\n| The latest incidents | `GET /threats?limit=5` | 1 |\n| One incident in full | `GET /threats/{short_id}` (the 8-character id from the list) | 1 |\n| That incident's IOCs | `GET /threats/{short_id}/iocs` | 1 |\n| Is this CVE exploited? | `GET /vulnerabilities/CVE-2024-3400` | 1 |\n| Where has this IP, domain or hash been seen? | `GET /iocs/lookup?value=1.2.3.4` | 1 |\n| Anything about a name | `GET /search?q=lockbit` | 5 |\n\n```bash\ncurl -s \"https://threatcluster.io/api/public/v1/threats?limit=5\" -H \"X-API-Key: $TC_KEY\"\n```\n\n**4. Try it on this page.** Click **Authorize**, paste your key, open any endpoint below and press\n**Try it out**. Your key is kept in this browser only.\n\nPrefer a walkthrough? The [guided quickstart](/get-started) has Python, Node, curl and MCP versions, and the\n[readable reference](/about/api-reference) explains every endpoint with examples.\n\n## Errors\n\n| Status | Means | Do this |\n|---|---|---|\n| `401` | Missing or wrong key | Send it as `X-API-Key`, not in the URL |\n| `403 insufficient_scope` | Your plan's key cannot call this endpoint | The response names the scope; see plans below |\n| `403 lookback_exceeded` | A free key asked for a record older than 7 days | Use a newer record, or Starter for 90 days |\n| `404` | No such record | Costs nothing |\n| `422` | A parameter is wrong | The response says which |\n| `429` | Over the per-minute rate or the daily credits | Wait for `Retry-After` |\n\n## Plans and limits\n\nEach call spends credits (shown above and on each endpoint). A call that finds nothing is refunded.\nEvery response carries `X-Request-Cost`; `GET /me` shows what is left.\n\n| Plan | Rate | Credits a day | History |\n|---|---|---|---|\n| Free | 30 a minute | 100 | 7 days, lists capped at 10 rows |\n| Starter | 120 a minute | 1,000 | 90 days |\n| Growth | 240 a minute | 5,000 | Full |\n| Business | 600 a minute | 10,000, plus 10,000 per managed customer | Full |\n\nFree keys read threats, IOCs, entities, vulnerabilities and the dark web. Starter adds feeds and alerts;\nBusiness adds managed customers. Free responses carry `\"tier\": \"free\"` and `X-TC-Clamped` when a request\nwas cut to fit. Full detail: [pricing](/pricing). Higher limits for platforms: hello@threatcluster.io.\n\n**Base URL** `https://threatcluster.io/api/public/v1` \u00b7 **OpenAPI** [/api/public/v1/openapi.json](/api/public/v1/openapi.json) \u00b7\n**Client examples** [GitHub](https://github.com/Jam0k/Cyber-Threat-Intelligence-API)\n",
     "title": "ThreatCluster Public API",
     "version": "1.0.0"
   },
@@ -9210,6 +9210,7 @@
     },
     "/api/public/v1/alert-rules/{rule_uuid}/send-test": {
       "post": {
+        "description": "Fire a sample notification through every webhook attached to this rule, using the rule's own format.",
         "operationId": "public_send_test_alert_rule_api_public_v1_alert_rules__rule_uuid__send_test_post",
         "parameters": [
           {
@@ -10238,6 +10239,7 @@
     },
     "/api/public/v1/d3fend/{d3fend_id}": {
       "get": {
+        "description": "One MITRE D3FEND countermeasure: what it is and which attack techniques it counters.",
         "operationId": "public_d3fend_api_public_v1_d3fend__d3fend_id__get",
         "parameters": [
           {
@@ -11000,6 +11002,7 @@
     },
     "/api/public/v1/entities/company/{name}/darkweb-profile": {
       "get": {
+        "description": "Everything we hold on one company from the dark web: leak-site postings that name it, plus the incidents and articles that mention it.",
         "operationId": "public_company_darkweb_profile_api_public_v1_entities_company__name__darkweb_profile_get",
         "parameters": [
           {
@@ -11249,6 +11252,7 @@
     },
     "/api/public/v1/entities/{category}/{entity_value}/summary": {
       "get": {
+        "description": "The stored AI overview of one entity: who or what it is and what it has been doing recently. Returns 404 when no overview has been written yet.",
         "operationId": "public_entity_summary_api_public_v1_entities__category___entity_value__summary_get",
         "parameters": [
           {
@@ -11720,6 +11724,7 @@
     },
     "/api/public/v1/feeds/{feed_id}": {
       "delete": {
+        "description": "Delete a feed and its entities and keywords. Alert rules that used it stop matching.",
         "operationId": "public_delete_feed_api_public_v1_feeds__feed_id__delete",
         "parameters": [
           {
@@ -11778,6 +11783,7 @@
         ]
       },
       "patch": {
+        "description": "Change a feed's name or description. Its entities and keywords are unchanged.",
         "operationId": "public_update_feed_api_public_v1_feeds__feed_id__patch",
         "parameters": [
           {
@@ -11891,6 +11897,7 @@
         ]
       },
       "post": {
+        "description": "Add entities (typed, such as a threat actor or product) or plain keywords to a feed. The feed matches new incidents against them from then on.",
         "operationId": "public_add_feed_entities_api_public_v1_feeds__feed_id__entities_post",
         "parameters": [
           {
@@ -11943,6 +11950,7 @@
     },
     "/api/public/v1/feeds/{feed_id}/entities/{keyword}": {
       "delete": {
+        "description": "Remove one entity or keyword from a feed.",
         "operationId": "public_remove_feed_entity_api_public_v1_feeds__feed_id__entities__keyword__delete",
         "parameters": [
           {
@@ -12329,6 +12337,7 @@
     },
     "/api/public/v1/keywords": {
       "get": {
+        "description": "The keywords and entities your personal feed tracks.",
         "operationId": "public_list_keywords_api_public_v1_keywords_get",
         "parameters": [
           {
@@ -12376,6 +12385,7 @@
         ]
       },
       "post": {
+        "description": "Track a keyword or entity on your personal feed. New incidents that mention it appear there.",
         "operationId": "public_add_keyword_api_public_v1_keywords_post",
         "requestBody": {
           "content": {
@@ -12415,6 +12425,7 @@
     },
     "/api/public/v1/keywords/{keyword}": {
       "delete": {
+        "description": "Stop tracking a keyword or entity on your personal feed.",
         "operationId": "public_remove_keyword_api_public_v1_keywords__keyword__delete",
         "parameters": [
           {
@@ -12475,7 +12486,7 @@
     },
     "/api/public/v1/me": {
       "get": {
-        "description": "What this key can do and how much budget is left, in one call.\n\nCosts nothing (weight 0), so an agent or a cron job can check before a\nbatch instead of parsing headers off every response. Reads the same\nper-key bucket that every request is charged against, so `used_today`\nmatches the `X-RateLimit-Remaining` header on your last call.\nWorks with an API key or a bearer minted from one.",
+        "description": "Returns what this key can do and how much budget is left.\n\nCosts nothing (weight 0), so an agent or a cron job can check before a\nbatch instead of parsing headers off every response. Reads the same\nper-key bucket that every request is charged against, so `used_today`\nmatches the `X-RateLimit-Remaining` header on your last call.\nWorks with an API key or a bearer minted from one.",
         "operationId": "public_get_me_api_public_v1_me_get",
         "responses": {
           "200": {
@@ -12501,6 +12512,7 @@
         "operationId": "public_me_for_you_api_public_v1_me_for_you_get",
         "parameters": [
           {
+            "description": "Business plans: answer for this managed customer instead of your own account. Ignored for a key already bound to a customer.",
             "in": "query",
             "name": "mssp_customer_id",
             "required": false,
@@ -12513,6 +12525,7 @@
                   "type": "null"
                 }
               ],
+              "description": "Business plans: answer for this managed customer instead of your own account. Ignored for a key already bound to a customer.",
               "title": "Mssp Customer Id"
             }
           }
@@ -12547,6 +12560,7 @@
     },
     "/api/public/v1/monitoring/company": {
       "get": {
+        "description": "The company name and domains this account watches on ransomware leak sites.",
         "operationId": "public_get_company_monitoring_api_public_v1_monitoring_company_get",
         "responses": {
           "200": {
@@ -12564,6 +12578,7 @@
         ]
       },
       "put": {
+        "description": "Set the company name and domains to watch on ransomware leak sites. Replaces the current list.",
         "operationId": "public_set_company_monitoring_api_public_v1_monitoring_company_put",
         "requestBody": {
           "content": {
@@ -12603,6 +12618,7 @@
     },
     "/api/public/v1/monitoring/company/threats": {
       "get": {
+        "description": "Leak-site victim postings that name your monitored company or one of its domains, newest first.",
         "operationId": "public_company_threats_api_public_v1_monitoring_company_threats_get",
         "responses": {
           "200": {
@@ -13954,6 +13970,7 @@
     },
     "/api/public/v1/threats/{identifier}/attack-flow": {
       "get": {
+        "description": "The stored attack flow for an incident, in the CTID Attack Flow format: the attacker's steps in order, mapped to MITRE ATT&CK. Returns 404 when none has been built.",
         "operationId": "public_cluster_attack_flow_api_public_v1_threats__identifier__attack_flow_get",
         "parameters": [
           {
@@ -14536,7 +14553,7 @@
                   "ransomware_use": "Unknown",
                   "reference_urls": [
                     {
-                      "source": "mlhess@drupal.org",
+                      "source": "Drupal Security Team",
                       "tags": [
                         "Vendor Advisory"
                       ],
@@ -14570,6 +14587,7 @@
     },
     "/api/public/v1/vulnerabilities/{cve_id}/attack-flow": {
       "get": {
+        "description": "The stored attack flow for a CVE, in the CTID Attack Flow format: how it is exploited, step by step, mapped to MITRE ATT&CK.",
         "operationId": "public_cve_attack_flow_api_public_v1_vulnerabilities__cve_id__attack_flow_get",
         "parameters": [
           {
@@ -14612,6 +14630,7 @@
     },
     "/api/public/v1/vulnerabilities/{cve_id}/exploits": {
       "get": {
+        "description": "Public exploit intelligence for a CVE: known proof-of-concept code, exploit modules and in-the-wild reports.",
         "operationId": "public_cve_exploits_api_public_v1_vulnerabilities__cve_id__exploits_get",
         "parameters": [
           {
@@ -14654,6 +14673,7 @@
     },
     "/api/public/v1/webhooks": {
       "get": {
+        "description": "The webhooks on your account, with their URLs and when each last fired.",
         "operationId": "public_list_webhooks_api_public_v1_webhooks_get",
         "parameters": [
           {
@@ -14701,6 +14721,7 @@
         ]
       },
       "post": {
+        "description": "Register an HTTPS endpoint that alert rules can post to. The host must be public and on port 443. Use the test endpoint to check it before attaching it to a rule.",
         "operationId": "public_create_webhook_api_public_v1_webhooks_post",
         "requestBody": {
           "content": {
@@ -14740,6 +14761,7 @@
     },
     "/api/public/v1/webhooks/{webhook_id}": {
       "delete": {
+        "description": "Delete a webhook. Alert rules that posted to it keep their other channels.",
         "operationId": "public_delete_webhook_api_public_v1_webhooks__webhook_id__delete",
         "parameters": [
           {
@@ -14798,6 +14820,7 @@
         ]
       },
       "patch": {
+        "description": "Change a webhook's URL, name or whether it is active.",
         "operationId": "public_update_webhook_api_public_v1_webhooks__webhook_id__patch",
         "parameters": [
           {
@@ -14850,6 +14873,7 @@
     },
     "/api/public/v1/webhooks/{webhook_id}/test": {
       "post": {
+        "description": "Send a sample payload to a webhook so you can check your receiver before real alerts arrive.",
         "operationId": "public_test_webhook_api_public_v1_webhooks__webhook_id__test_post",
         "parameters": [
           {
@@ -14918,6 +14942,64 @@
     {
       "description": "Production",
       "url": "https://threatcluster.io"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Incidents: one record per attack, grouped from every source that covered it. Start here, and with /search. [Read more](/about/api-reference/threats).",
+      "name": "threats"
+    },
+    {
+      "description": "Indicators (IPs, domains, URLs, hashes): look one up, or pull a feed or export for your SIEM or blocklist. [Read more](/about/api-reference/iocs).",
+      "name": "iocs"
+    },
+    {
+      "description": "CVEs with KEV, EPSS and exploit status, and the incidents that mention them. [Read more](/about/api-reference/vulnerabilities).",
+      "name": "vulnerabilities"
+    },
+    {
+      "description": "Threat actors, malware, tools, companies, sectors and countries, each with the incidents behind it. [Read more](/about/api-reference/entities).",
+      "name": "entities"
+    },
+    {
+      "description": "Ransomware leak-site victims and groups, from our own collection. [Read more](/about/api-reference/darkweb).",
+      "name": "darkweb"
+    },
+    {
+      "description": "Saved views of the corpus (by keyword, entity or sector) you can poll. Starter and up. [Read more](/about/api-reference/feeds).",
+      "name": "feeds"
+    },
+    {
+      "description": "Rules that notify you by email or webhook when something you watch turns up. Starter and up. [Read more](/about/api-reference/alerts).",
+      "name": "alerts"
+    },
+    {
+      "description": "Watch your company name and domains on leak sites. [Read more](/about/api-reference/monitoring).",
+      "name": "monitoring"
+    },
+    {
+      "description": "Your software list, matched against new CVEs and incidents. [Read more](/about/api-reference/assets).",
+      "name": "assets"
+    },
+    {
+      "description": "Stored AI overviews and answers over the corpus. [Read more](/about/api-reference/ai).",
+      "name": "ai"
+    },
+    {
+      "description": "Counts and trends across the corpus. [Read more](/about/api-reference/stats).",
+      "name": "stats"
+    },
+    {
+      "description": "Mappings to compliance frameworks. [Read more](/about/api-reference/compliance).",
+      "name": "compliance"
+    },
+    {
+      "description": "Your plan, credits and key. GET /me is free. [Read more](/about/api-reference/account).",
+      "name": "account"
+    },
+    {
+      "description": "Business plans: managed customers, each with their own budget and keys. [Read more](/about/api-reference/mssp).",
+      "name": "mssp"
     }
   ]
 }
