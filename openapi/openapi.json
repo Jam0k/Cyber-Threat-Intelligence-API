@@ -6246,6 +6246,25 @@
       },
       "RelevanceRule": {
         "properties": {
+          "feed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feed"
+          },
+          "matched": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Matched",
+            "type": "array"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -10737,6 +10756,60 @@
               "title": "Days",
               "type": "integer"
             }
+          },
+          {
+            "description": "Only listings from groups whose name contains this (as on GET /darkweb/ransomware/victims).",
+            "in": "query",
+            "name": "group",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only listings from groups whose name contains this (as on GET /darkweb/ransomware/victims).",
+              "title": "Group"
+            }
+          },
+          {
+            "description": "Only listings with this country code, e.g. US (as on GET /darkweb/ransomware/victims).",
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only listings with this country code, e.g. US (as on GET /darkweb/ransomware/victims).",
+              "title": "Country"
+            }
+          },
+          {
+            "description": "Only listings whose sector contains this (as on GET /darkweb/ransomware/victims).",
+            "in": "query",
+            "name": "sector",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only listings whose sector contains this (as on GET /darkweb/ransomware/victims).",
+              "title": "Sector"
+            }
           }
         ],
         "responses": {
@@ -13329,6 +13402,26 @@
         ]
       }
     },
+    "/api/public/v1/rules/schema": {
+      "get": {
+        "description": "The rule format as JSON Schema (draft 2020-12), for validating rules before you send them\nand for tools that generate rules. No key needed. Registered before /rules/{rule_uuid}.",
+        "operationId": "public_rules_schema_api_public_v1_rules_schema_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Alert rule JSON Schema",
+        "tags": [
+          "alerts"
+        ]
+      }
+    },
     "/api/public/v1/rules/{rule_uuid}": {
       "delete": {
         "description": "Delete a rule. Matches it already sent stay in GET /alerts.",
@@ -13413,7 +13506,7 @@
         ]
       },
       "patch": {
-        "description": "Change a rule: send only what changes (`name`, `rule`, `is_active`, `notify_*`, `webhook_id`).\nA `rule` you send replaces the old one. `{\"is_active\": false}` pauses it.",
+        "description": "Change a rule: send only what changes (`name`, `rule`, `is_active`, `notify_*`, `webhook_id`).\nA `rule` you send replaces the old one. `{\"is_active\": false}` pauses it.\nA feed's alert (`source_feed_id` set) follows its feed: send `match.mode` \"all\" with the feed\ngroup first and your extra conditions after it; the first group is rebuilt from the feed.",
         "operationId": "public_rules_update_api_public_v1_rules__rule_uuid__patch",
         "parameters": [
           {
