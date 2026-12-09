@@ -13,7 +13,7 @@
                 "type": "null"
               }
             ],
-            "description": "Credits per UTC day on this plan: Free 100, Starter 1,000, Growth 5,000. Omitted on Business, whose budget is pooled across the organisation (10,000 a day plus 10,000 per managed customer, enforced); read that from `X-RateLimit-Limit` on any charged response.",
+            "description": "Credits per UTC day on this plan: Free 100, Starter 1,000, Growth 5,000. Omitted on Business, whose budget is pooled across the organization (10,000 a day plus 10,000 per managed customer, enforced); read that from `X-RateLimit-Limit` on any charged response.",
             "title": "Daily Limit"
           },
           "pack_balance": {
@@ -740,7 +740,7 @@
                 "type": "null"
               }
             ],
-            "description": "The single biggest prioritisation driver.",
+            "description": "The single biggest prioritization driver.",
             "title": "Internet Facing"
           },
           "name": {
@@ -873,7 +873,7 @@
                 "type": "null"
               }
             ],
-            "description": "Vendor as the source reports it, e.g. \"Fortinet Inc\" \u2014 normalised server-side.",
+            "description": "Vendor as the source reports it, e.g. \"Fortinet Inc\" \u2014 normalized server-side.",
             "title": "Vendor"
           },
           "version": {
@@ -1424,7 +1424,7 @@
                 "type": "null"
               }
             ],
-            "description": "Your organisation's name as it would appear in a leak-site listing.",
+            "description": "Your organization's name as it would appear in a leak-site listing.",
             "title": "Company Name"
           },
           "domains": {
@@ -1439,7 +1439,7 @@
                 "type": "null"
               }
             ],
-            "description": "Domains to watch on ransomware leak sites. Organisation accounts may list several (up to their cap); personal accounts one.",
+            "description": "Domains to watch on ransomware leak sites. Organization accounts may list several (up to their cap); personal accounts one.",
             "title": "Domains"
           }
         },
@@ -3633,7 +3633,7 @@
                 "type": "null"
               }
             ],
-            "description": "The search text as used, after normalisation.",
+            "description": "The search text as used, after normalization.",
             "title": "Query"
           },
           "total": {
@@ -6638,7 +6638,7 @@
             "title": "Matched Stage"
           },
           "query": {
-            "description": "The query as searched, after whitespace normalisation and trimming to 200 characters.",
+            "description": "The query as searched, after whitespace normalization and trimming to 200 characters.",
             "title": "Query",
             "type": "string"
           },
@@ -7053,7 +7053,7 @@
                 "type": "null"
               }
             ],
-            "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarised it holds a provisional keyword-based score.",
+            "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarized it holds a provisional keyword-based score.",
             "title": "Threat Score"
           },
           "timeline": {
@@ -7467,7 +7467,7 @@
                 "type": "null"
               }
             ],
-            "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarised it holds a provisional keyword-based score.",
+            "description": "0 to 100. Weighted blend of four 0-100 assessments made from the cluster's reporting: severity 60%, sentiment 15%, geopolitical 10%, actionability 15%. Until the cluster is summarized it holds a provisional keyword-based score.",
             "title": "Threat Score"
           },
           "timeline": {
@@ -7769,7 +7769,7 @@
                 "type": "null"
               }
             ],
-            "description": "Kinds of data the group claims to hold, normalised, e.g. HR data, Financial data.",
+            "description": "Kinds of data the group claims to hold, normalized, e.g. HR data, Financial data.",
             "title": "Data Categories"
           },
           "data_size": {
@@ -8351,7 +8351,7 @@
                 "type": "null"
               }
             ],
-            "description": "Victim organisation name as the group posted it.",
+            "description": "Victim organization name as the group posted it.",
             "title": "Victim Name"
           },
           "victim_status_raw": {
@@ -8596,7 +8596,7 @@
                 "type": "null"
               }
             ],
-            "description": "Victim organisation name as posted on the leak site",
+            "description": "Victim organization name as posted on the leak site",
             "title": "Name"
           },
           "post_url": {
