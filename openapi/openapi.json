@@ -6787,7 +6787,7 @@
                 "type": "null"
               }
             ],
-            "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}.",
+            "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when).",
             "title": "Articles"
           },
           "breaking_at": {
@@ -7201,7 +7201,7 @@
                 "type": "null"
               }
             ],
-            "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}.",
+            "description": "Articles in the cluster, each {title, source, pub_date, url, is_primary, kind}. Sort by pub_date for the article timeline (who reported what, when).",
             "title": "Articles"
           },
           "breaking_at": {
@@ -14067,7 +14067,7 @@
     },
     "/api/public/v1/threats/{identifier}/attack-flow": {
       "get": {
-        "description": "The stored attack flow for an incident, in the CTID Attack Flow format: the attacker's steps in order, mapped to MITRE ATT&CK. Returns 404 when none has been built.",
+        "description": "The stored attack flow for an incident, in the CTID Attack Flow format: the attacker's steps in order, mapped to MITRE ATT&CK, each with the articles that report it and matching MITRE D3FEND countermeasures. Returns 404 when none has been built.",
         "operationId": "public_cluster_attack_flow_api_public_v1_threats__identifier__attack_flow_get",
         "parameters": [
           {
@@ -14103,6 +14103,92 @@
           }
         },
         "summary": "Stored attack flow (CTID Attack Flow) for a cluster",
+        "tags": [
+          "threats"
+        ]
+      }
+    },
+    "/api/public/v1/threats/{identifier}/graph": {
+      "get": {
+        "description": "The cluster's entities as a graph: nodes (actors, malware, tools, CVEs, techniques,\nindicators, targets) and the edges between them (uses, exploits, targets, indicates,\nrelated-to), the same graph the cluster page draws.",
+        "operationId": "public_cluster_graph_api_public_v1_threats__identifier__graph_get",
+        "parameters": [
+          {
+            "description": "Cluster id: the full UUID or the 8-character short id.",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "description": "Cluster id: the full UUID or the 8-character short id.",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Threat graph for a cluster",
+        "tags": [
+          "threats"
+        ]
+      }
+    },
+    "/api/public/v1/threats/{identifier}/hunt-queries": {
+      "get": {
+        "description": "Hunting queries built from this story's own indicators and the behavior its articles describe.\n\nEach query is written once as a Sigma rule, converted to Microsoft KQL and Splunk SPL with\npySigma (unknown fields are rejected), then reviewed against the story. Generated on the first\nrequest and kept for 30 days. Test before deploying. Starter plan and above.",
+        "operationId": "public_cluster_hunt_queries_api_public_v1_threats__identifier__hunt_queries_get",
+        "parameters": [
+          {
+            "description": "Cluster id: the full UUID or the 8-character short id.",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "description": "Cluster id: the full UUID or the 8-character short id.",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Threat hunting queries (KQL, Splunk, Sigma) for a cluster",
         "tags": [
           "threats"
         ]
