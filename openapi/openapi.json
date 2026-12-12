@@ -6877,7 +6877,7 @@
                 "type": "null"
               }
             ],
-            "description": "True while the story rests on one trusted source. Cleared when a second independent publisher covers it.",
+            "description": "True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster.",
             "title": "Early Signal"
           },
           "entities": {
@@ -7291,7 +7291,7 @@
                 "type": "null"
               }
             ],
-            "description": "True while the story rests on one trusted source. Cleared when a second independent publisher covers it.",
+            "description": "True when the story is an early warning: our model expects the security press to cover it soon. Set about an hour after the story reaches ThreatCluster.",
             "title": "Early Signal"
           },
           "entities": {
@@ -10987,7 +10987,7 @@
     },
     "/api/public/v1/early-warning": {
       "get": {
-        "description": "Early-warning clusters: stories that currently rest on ONE trusted source\n(a researcher disclosure, a vendor advisory, a CERT notice, a Hacker News\nwarning) and would otherwise wait for a second publisher before getting a\npage. `early_signal` is true while that is still the case; the cluster\nstays in this list after corroboration, since it started here.\n\nSame shape and parameters as /threats, newest first. Costs the same as a\n/threats call.",
+        "description": "Early warnings: stories our model expects the security press to cover\nsoon. Each new story is scored about an hour after it reaches\nThreatCluster; about three a day are flagged, and `early_signal` is true on\nthem. In testing a flag came a median 13 hours before the first security\noutlet, and a bit under 40% of flags were covered within three days.\n\nSame shape and parameters as /threats, newest first. Costs the same as a\n/threats call.",
         "operationId": "public_get_early_warning_api_public_v1_early_warning_get",
         "parameters": [
           {
@@ -11071,7 +11071,7 @@
             "description": "Validation Error"
           }
         },
-        "summary": "Early warning: single-source disclosures before the press covers them",
+        "summary": "Early warning: stories likely to reach the security press, flagged hours before",
         "tags": [
           "threats"
         ]
@@ -13826,13 +13826,13 @@
             }
           },
           {
-            "description": "1 to return only early-signal clusters: stories that still rest on one trusted source. Same as GET /early-warning without the corroborated ones.",
+            "description": "1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning.",
             "in": "query",
             "name": "early_signal",
             "required": false,
             "schema": {
               "default": 0,
-              "description": "1 to return only early-signal clusters: stories that still rest on one trusted source. Same as GET /early-warning without the corroborated ones.",
+              "description": "1 to return only early warnings: stories our model expects the security press to cover soon, flagged about an hour after they reach ThreatCluster. Same as GET /early-warning.",
               "title": "Early Signal",
               "type": "integer"
             }
