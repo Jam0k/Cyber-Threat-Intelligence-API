@@ -12561,6 +12561,324 @@
         ]
       }
     },
+    "/api/public/v1/lists": {
+      "get": {
+        "description": "Your saved lists of names, each with its `values` and the rules using it (`used_by`). A rule\ncondition uses one with `\"lists\": [\"<uuid>\"]`, beside or instead of `value`.",
+        "operationId": "public_lists_api_public_v1_lists_get",
+        "parameters": [
+          {
+            "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+            "in": "query",
+            "name": "mssp_customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+              "title": "Mssp Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List your saved lists",
+        "tags": [
+          "alerts"
+        ]
+      },
+      "post": {
+        "description": "`name`, `kind` (products, companies, groups, malware, countries, industries, domains or other)\nand `values`, up to 500 names. Needs Starter or above, like alert rules.",
+        "operationId": "public_lists_create_api_public_v1_lists_post",
+        "parameters": [
+          {
+            "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+            "in": "query",
+            "name": "mssp_customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+              "title": "Mssp Customer Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "kind": "products",
+                "name": "Network kit",
+                "values": [
+                  "FortiOS",
+                  "Cisco IOS XE",
+                  "PAN-OS"
+                ]
+              },
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create a saved list",
+        "tags": [
+          "alerts"
+        ]
+      }
+    },
+    "/api/public/v1/lists/{list_uuid}": {
+      "delete": {
+        "description": "Delete a list. Returns 409 while a rule still uses it.",
+        "operationId": "public_lists_delete_api_public_v1_lists__list_uuid__delete",
+        "parameters": [
+          {
+            "description": "List UUID, from GET /lists.",
+            "in": "path",
+            "name": "list_uuid",
+            "required": true,
+            "schema": {
+              "description": "List UUID, from GET /lists.",
+              "title": "List Uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+            "in": "query",
+            "name": "mssp_customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+              "title": "Mssp Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete a saved list",
+        "tags": [
+          "alerts"
+        ]
+      },
+      "get": {
+        "description": "One list by its `uuid`.",
+        "operationId": "public_lists_get_api_public_v1_lists__list_uuid__get",
+        "parameters": [
+          {
+            "description": "List UUID, from GET /lists.",
+            "in": "path",
+            "name": "list_uuid",
+            "required": true,
+            "schema": {
+              "description": "List UUID, from GET /lists.",
+              "title": "List Uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+            "in": "query",
+            "name": "mssp_customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+              "title": "Mssp Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get one saved list",
+        "tags": [
+          "alerts"
+        ]
+      },
+      "patch": {
+        "description": "Send `values` to replace every name, or `add` and `remove` to change some. `name` and `kind`\ncan change too. Every rule using the list follows on its next run, within 15 minutes. Names you\nadd alert on what is new from then on, not on older matches.",
+        "operationId": "public_lists_update_api_public_v1_lists__list_uuid__patch",
+        "parameters": [
+          {
+            "description": "List UUID, from GET /lists.",
+            "in": "path",
+            "name": "list_uuid",
+            "required": true,
+            "schema": {
+              "description": "List UUID, from GET /lists.",
+              "title": "List Uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+            "in": "query",
+            "name": "mssp_customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+              "title": "Mssp Customer Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "add": [
+                  "Junos OS"
+                ],
+                "remove": [
+                  "PAN-OS"
+                ]
+              },
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update a saved list",
+        "tags": [
+          "alerts"
+        ]
+      }
+    },
     "/api/public/v1/me": {
       "get": {
         "description": "Returns what this key can do and how much budget is left.\n\nCosts nothing (weight 0), so an agent or a cron job can check before a\nbatch instead of parsing headers off every response. Reads the same\nper-key bucket that every request is charged against, so `used_today`\nmatches the `X-RateLimit-Remaining` header on your last call.\nWorks with an API key or a bearer minted from one.",
@@ -13301,6 +13619,26 @@
       "post": {
         "description": "What `rule` would have matched in the last 30 days. Nothing is saved and nothing is sent.\nA rule is `{\"source\": \"stories\"|\"cves\"|\"darkweb\", \"match\": GROUP}`; a GROUP is\n`{\"mode\": \"all\"|\"any\"|\"none\", \"items\": [...]}` holding conditions `{\"field\", \"op\", \"value\"}`\nand further groups (3 deep). GET /rules/fields lists the fields. A rule that cannot be used\nreturns 422 with the reason.",
         "operationId": "public_rule_preview_api_public_v1_rules_preview_post",
+        "parameters": [
+          {
+            "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+            "in": "query",
+            "name": "mssp_customer_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Business: act for one managed customer (its id from GET /mssp/customers). Omit for your own workspace.",
+              "title": "Mssp Customer Id"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
