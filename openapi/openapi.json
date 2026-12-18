@@ -14491,7 +14491,7 @@
     },
     "/api/public/v1/threats/{identifier}/hunt-queries": {
       "get": {
-        "description": "Hunting queries built from this story's own indicators and the behavior its articles describe.\n\nEach query is written once as a Sigma rule, converted to Microsoft KQL and Splunk SPL with\npySigma (unknown fields are rejected), then reviewed against the story. Generated on the first\nrequest and kept for 30 days. Test before deploying. Starter plan and above.",
+        "description": "Hunting queries built from this story's own indicators and the behavior its articles describe.\n\nEach query is written once as a Sigma rule, converted to Microsoft KQL and Splunk SPL with\npySigma (unknown fields are rejected), then reviewed against the story. Generated on the first\nrequest and kept for 30 days (24 hours when there is nothing to hunt for). Test before deploying. Starter plan and above.\n\nEach plan can have queries written for a set number of new stories a day: 20 on Starter, 100 on\nGrowth, 300 on Business. Stories that already have queries don't count. Past that the answer is a 429 until 00:00 UTC.\n\n`log` says which log a query needs: endpoint, DNS, firewall, web proxy, web server, Microsoft\nEntra sign-in, Microsoft 365 audit, Linux login or AWS CloudTrail. Where a table or index name\ndepends on your own setup the query holds a placeholder such as YOUR_DNS_INDEX, listed in\n`placeholders`: replace it before you run the query.",
         "operationId": "public_cluster_hunt_queries_api_public_v1_threats__identifier__hunt_queries_get",
         "parameters": [
           {
