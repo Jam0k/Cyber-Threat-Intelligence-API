@@ -6124,7 +6124,7 @@
             "type": "integer"
           },
           "victims": {
-            "description": "Leak-site listings matching the filters, newest first. Free keys get the listing fields only, at least 24 hours old.",
+            "description": "Leak-site listings matching the filters, newest first. Free keys get the listing fields only, at least 72 hours old.",
             "items": {
               "$ref": "#/components/schemas/VictimListItem"
             },
@@ -10305,7 +10305,7 @@
     },
     "/api/public/v1/darkweb/keyword-hits": {
       "get": {
-        "description": "Match one or more keywords against ransomware victim names and group\nnames. Case-insensitive\nsubstring match \u2014 ideal for supply-chain / brand monitoring.\n\nReturns: { keywords, hits: {victims, groups}, total }\n\nStarter and up (2026-09-20): brand / supply-chain monitoring across leak\nsites is the paid feature; a free key's FIRST call here starts its 7-day\nStarter trial and is served, later free calls get 403 upgrade_required.",
+        "description": "Match one or more keywords against ransomware victim names and group\nnames. Case-insensitive\nsubstring match \u2014 ideal for supply-chain / brand monitoring.\n\nReturns: { keywords, hits: {victims, groups}, total }\n\nStarter and up (2026-09-20): brand / supply-chain monitoring across leak\nsites is the paid feature; a free key gets 403 upgrade_required with a\nlink to the 7-day trial.",
         "operationId": "public_get_keyword_hits_api_public_v1_darkweb_keyword_hits_get",
         "parameters": [
           {
@@ -10524,13 +10524,13 @@
         "operationId": "public_get_ransomware_victims_api_public_v1_darkweb_ransomware_victims_get",
         "parameters": [
           {
-            "description": "Listings from the last N days. Capped by plan: Free 7, Starter 90, Growth and Business the full archive. Free keys see listings at least 24 hours old.",
+            "description": "Listings from the last N days. Capped by plan: Free 7, Starter 90, Growth and Business the full archive. Free keys see listings at least 72 hours old.",
             "in": "query",
             "name": "days",
             "required": false,
             "schema": {
               "default": 30,
-              "description": "Listings from the last N days. Capped by plan: Free 7, Starter 90, Growth and Business the full archive. Free keys see listings at least 24 hours old.",
+              "description": "Listings from the last N days. Capped by plan: Free 7, Starter 90, Growth and Business the full archive. Free keys see listings at least 72 hours old.",
               "title": "Days",
               "type": "integer"
             }
@@ -12119,7 +12119,7 @@
     },
     "/api/public/v1/iocs/export": {
       "get": {
-        "description": "Export all IOCs across clusters, with confidence filtering.\n\nReturns IOCs in requested format.\n\nStarter and up, like /iocs/feed (22 Nov 2026): a free key's first refused\ncall can start its 7-day Starter trial (and is then served). `hours` is\ncapped by the plan's archive depth (Starter 90 days; it was only ever\ncapped for free).",
+        "description": "Export all IOCs across clusters, with confidence filtering.\n\nReturns IOCs in requested format.\n\nStarter and up, like /iocs/feed (22 Nov 2026): a free key gets 403\nupgrade_required with a link to the 7-day trial. `hours` is\ncapped by the plan's archive depth (Starter 90 days; it was only ever\ncapped for free).",
         "operationId": "public_export_bulk_iocs_api_public_v1_iocs_export_get",
         "parameters": [
           {
